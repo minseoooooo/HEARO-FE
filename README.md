@@ -66,8 +66,6 @@ This is a foreground, server-assisted proximity subscription, not an operating-s
 
 ### API Integration
 
-The following routes are referenced by the main frontend components. The table documents client requests, not verified server contracts.
-
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
 | POST | `/auth/check-email` | Check email availability |
@@ -149,14 +147,3 @@ The Next.js configuration exports the static site to `out/`.
 ## Deployment Configuration
 
 The repository includes a manually triggered Bitbucket pipeline that injects the public map key, installs dependencies, builds the static export, synchronizes it to an S3 bucket, and invalidates the CloudFront cache. AWS credentials and deployment identifiers must be configured in the CI environment. The pipeline configuration is present; deployment execution and current availability have not been verified.
-
-## Project Status and Limitations
-
-- The frontend is a prototype with an external backend dependency. Backend authentication, geospatial filtering, and data persistence cannot be verified from this repository alone.
-- The timeline may display sample records when its API fails; the map-oriented timeline view is a placeholder rather than a complete geographic visualization. Comments and non-public post visibility options are not fully implemented.
-- The audio upload wrapper needs multipart header handling; browser recording, SSE error recovery, playback, and location-permission behavior need integration testing.
-- Before production use, review token storage and logging, location-data handling, backend authorization, dependency updates, and build-time type checking. The current build configuration bypasses lint and TypeScript build errors.
-
-## Development Note
-
-The original repository documentation references Lovable, and the application metadata references v0. This README describes the checked-in implementation rather than implying that every component was written manually or by a single contributor.
