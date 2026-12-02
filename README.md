@@ -126,8 +126,6 @@ npm ci
 NEXT_PUBLIC_KAKAO_MAP_KEY=your_kakao_javascript_app_key
 ```
 
-This browser-facing variable is public by design. Do not place private server credentials in `NEXT_PUBLIC_` variables. The backend base URL is currently embedded in the source; a reachable compatible backend and appropriate CORS configuration are required for integrated features. Use localhost or HTTPS for browser microphone and location permissions.
-
 3. Start the development server.
 
 ```bash
@@ -146,4 +144,4 @@ The Next.js configuration exports the static site to `out/`.
 
 ## Deployment Configuration
 
-The repository includes a manually triggered Bitbucket pipeline that injects the public map key, installs dependencies, builds the static export, synchronizes it to an S3 bucket, and invalidates the CloudFront cache. AWS credentials and deployment identifiers must be configured in the CI environment. The pipeline configuration is present; deployment execution and current availability have not been verified.
+The repository includes a manually triggered Bitbucket pipeline that injects the public map key, installs dependencies, builds the static export, synchronizes it to an S3 bucket, and invalidates the CloudFront cache. 
